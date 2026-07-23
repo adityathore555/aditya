@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Thore — GRC & Data Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #060B14;
+    --bg-panel: #0A1420;
+    --grid-line: rgba(80,180,255,0.10);
+    --white: #EAF6FF;
+    --blue: #3FC1FF;
+    --blue-soft: #7BD8FF;
+    --blue-deep: #1478C8;
+    --amber: #FFD166;
+    --rust: #FF5C5C;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 38px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/38px 100%,
+      radial-gradient(ellipse at 20% -10%, rgba(63,193,255,0.16), transparent 55%),
+      var(--bg);
+    color:var(--white);
+    font-family:var(--body);
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .doc{
+    max-width:880px;
+    margin:0 auto;
+    padding:56px 32px 100px;
+  }
+
+  /* Header / dossier tab */
+  .tab{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--blue-soft);
+    border-bottom:1px solid var(--blue-deep);
+    padding-bottom:10px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tab .stamp{
+    border:1px solid var(--blue);
+    color:var(--blue);
+    padding:3px 8px;
+    border-radius:2px;
+    text-transform:uppercase;
+    text-shadow:0 0 8px rgba(63,193,255,0.5);
+  }
+
+  header.hero{
+    margin-bottom:56px;
+  }
+  header.hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(36px, 6vw, 58px);
+    letter-spacing:-0.01em;
+    line-height:1.05;
+    color:var(--white);
+    text-shadow:0 0 22px rgba(63,193,255,0.35);
+  }
+  header.hero .role{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--blue);
+    margin-top:10px;
+    letter-spacing:0.03em;
+  }
+  header.hero .role::before{
+    content:"> ";
+    color:var(--blue-soft);
+  }
+  header.hero .objective{
+    margin-top:22px;
+    max-width:620px;
+    font-size:17px;
+    color:rgba(234,246,255,0.75);
+  }
+
+  section{ margin-bottom:52px; }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .section-head .num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--bg);
+    background:var(--blue);
+    border-radius:2px;
+    padding:2px 7px;
+    font-weight:600;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:22px;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    color:var(--white);
+  }
+
+  /* Skills ledger — the signature element */
+  .ledger{
+    border:1px solid var(--blue-deep);
+    background:var(--bg-panel);
+    box-shadow:0 0 30px rgba(20,120,200,0.15);
+  }
+  .ledger-row{
+    display:grid;
+    grid-template-columns: 1fr 90px 120px;
+    align-items:center;
+    padding:11px 16px;
+    border-bottom:1px solid rgba(63,193,255,0.12);
+    font-size:14px;
+  }
+  .ledger-row:last-child{ border-bottom:none; }
+  .ledger-row.head{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue-soft);
+    background:rgba(63,193,255,0.06);
+  }
+  .ledger-row .skill{ font-weight:500; color:var(--white); }
+  .ledger-row .dot{
+    width:10px; height:10px; border-radius:50%;
+    display:inline-block;
+    margin-right:8px;
+  }
+  .dot.proficient{ background:var(--blue); box-shadow:0 0 8px var(--blue); }
+  .dot.developing{ background:var(--amber); box-shadow:0 0 8px var(--amber); }
+  .level{ font-family:var(--mono); font-size:12px; color:var(--blue-soft); }
+  .legend{
+    display:flex; gap:22px; margin-top:12px;
+    font-family:var(--mono); font-size:11px; color:var(--blue-soft);
+    flex-wrap:wrap;
+  }
+  .legend span{ display:flex; align-items:center; gap:6px; }
+
+  /* Education */
+  .file-entry{
+    border-left:3px solid var(--blue);
+    padding:4px 0 4px 18px;
+  }
+  .file-entry .title{ font-weight:600; font-size:17px; color:var(--white); }
+  .file-entry .meta{
+    font-family:var(--mono); font-size:12px; color:var(--blue-soft);
+    margin-top:4px;
+  }
+
+  /* Projects / case status */
+  .case-card{
+    border:1px dashed var(--blue-deep);
+    padding:22px;
+    background:var(--bg-panel);
+  }
+  .case-card .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--rust);
+    border:1px solid var(--rust);
+    border-radius:2px;
+    padding:2px 8px;
+    margin-bottom:12px;
+    text-transform:uppercase;
+  }
+  .case-card p{ color:rgba(234,246,255,0.7); font-size:14.5px; max-width:560px; }
+
+  /* Contact */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap:14px;
+  }
+  .contact-item{
+    font-family:var(--mono);
+    font-size:13px;
+    border:1px solid var(--blue-deep);
+    background:var(--bg-panel);
+    padding:14px 16px;
+    color:var(--white);
+  }
+  .contact-item .k{ color:var(--blue-soft); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:4px;}
+
+  footer{
+    margin-top:60px;
+    padding-top:16px;
+    border-top:1px solid var(--blue-deep);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--blue-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:520px){
+    .ledger-row{ grid-template-columns: 1fr 80px; }
+    .ledger-row .level{ display:none; }
+    .ledger-row.head .level{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="tab">
+    <span>DOC REF: AT / PROFILE / 2026</span>
+    <span class="stamp">Status: Fresher — Actively Learning</span>
+  </div>
+
+  <header class="hero">
+    <h1>Aditya Thore</h1>
+    <div class="role">Aspiring GRC Analyst · Data Analytics Foundation</div>
+    <p class="objective">
+      B.Tech student building a career at the intersection of governance,
+      risk, and data — turning raw information into the kind of clarity
+      that compliance and business decisions actually run on.
+    </p>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Objective</h2>
+    </div>
+    <p style="max-width:640px; color:var(--ink-soft); font-size:15px;">
+      Seeking an entry-level opportunity as a <strong style="color:var(--ink)">GRC Analyst</strong>,
+      where a data-driven approach to identifying risk, tracking controls, and
+      reporting compliance can support an organization's security and audit posture.
+      Comfortable working with data at every stage — collection, cleaning,
+      analysis, and visualization — to make risk visible and actionable.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Skills Register</h2>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row head">
+        <span>Skill</span><span>Signal</span><span>Level</span>
+      </div>
+      <div class="ledger-row"><span class="skill">Excel (Advanced: PivotTables, VLOOKUP/XLOOKUP, Power Query)</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+      <div class="ledger-row"><span class="skill">SQL (Joins, Aggregations, Subqueries)</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+      <div class="ledger-row"><span class="skill">Python (Pandas, NumPy)</span><span><span class="dot developing"></span></span><span class="level">Developing</span></div>
+      <div class="ledger-row"><span class="skill">Power BI</span><span><span class="dot developing"></span></span><span class="level">Developing</span></div>
+      <div class="ledger-row"><span class="skill">Tableau</span><span><span class="dot developing"></span></span><span class="level">Developing</span></div>
+      <div class="ledger-row"><span class="skill">Data Cleaning & Preprocessing</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+      <div class="ledger-row"><span class="skill">Statistics for Data Analysis</span><span><span class="dot developing"></span></span><span class="level">Developing</span></div>
+      <div class="ledger-row"><span class="skill">Data Visualization & Storytelling</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+      <div class="ledger-row"><span class="skill">Google Sheets & Looker Studio</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+      <div class="ledger-row"><span class="skill">MS Office Suite</span><span><span class="dot proficient"></span></span><span class="level">Proficient</span></div>
+    </div>
+    <div class="legend">
+      <span><span class="dot proficient"></span> Proficient</span>
+      <span><span class="dot developing"></span> Developing</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Education</h2>
+    </div>
+    <div class="file-entry">
+      <div class="title">B.Tech, Computer Engineering — Pursuing</div>
+      <div class="meta">MMCOE, Pune (Marathwada Mitra Mandal's College of Engineering)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="case-card">
+      <span class="tag">No open cases yet</span>
+      <p>
+        Fresher — no formal projects logged yet. This section is set up to grow:
+        as academic, data analytics, or GRC-related project work is completed,
+        each one can be added here as its own case entry with scope, tools used,
+        and outcome.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item"><span class="k">Email</span>adityathore@proton.me</div>
+      <div class="contact-item"><span class="k">Phone</span>+91 91461 39900</div>
+      <div class="contact-item"><span class="k">Location</span>Pune, Maharashtra, India</div>
+      <div class="contact-item"><span class="k">LinkedIn</span>linkedin.com/in/aditya-thore-26b343261</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Aditya Thore — About Me</span>
+    <span>Prepared 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
